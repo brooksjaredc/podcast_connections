@@ -1,0 +1,104 @@
+{% extends 'base5.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+
+
+    <main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced">Graphs</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/centrality">Centrality</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/evolution">Evolution</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="#">Categories</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/definitions">Definitions</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/predictions">Predictions</a>
+            </li>
+        </ul>
+
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Podcast Categories:</h2>
+                <p>Each podcast has at least one category, most have multiple categories listed. Here we plot a bar chart showing the distributions of the first-listed category through the fourth-listed category. We see that 'Comedy' is by far the most common podcast category. We also see that 'Society & Culture' and 'Arts' are the most popular second-listed category, with both being more popular as second-listed categories than they are first-listed categories.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/10/?share_key=Ks83YPyMTXazpS8YU1MTVy" target="_blank" title="podcast_categories" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/10.png?share_key=Ks83YPyMTXazpS8YU1MTVy" alt="podcast_categories" style="max-width: 100%;width: 850px;"  width="850" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:10" sharekey-plotly="Ks83YPyMTXazpS8YU1MTVy" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Average Number of Guests per Podcast per Category:</h2>
+                <p>Using the first-listed category for each podcast, we looked at the average number of guests per podcast for each category, where the error bars show the standard deviation. Even though there are far more 'Comedy' podcasts than any other, they have a typical average number of guests. 'Education' podcasts, on the other hand, have by far the highest average number of guests. This is because there are only three such podcasts in the network, two of which, <a href="/podcasts/99/">Entrepreneurial Thought Leaders</a> and <a href="/podcasts/18/">Econtalk</a>, began in 2005 and 2007, and have biweekly and weekly episodes, respectively.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/12/?share_key=RaZY9b8dtVTu3aeDn5IwyK" target="_blank" title="avg_guests_per_podcast_per_category" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/12.png?share_key=RaZY9b8dtVTu3aeDn5IwyK" alt="avg_guests_per_podcast_per_category" style="max-width: 100%;width: 850px;"  width="850" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:12" sharekey-plotly="RaZY9b8dtVTu3aeDn5IwyK" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>People's Top Categories:</h2>
+                <p>Only the podcasts have explicit categories. Each person's category is something that must be assigned. The way we do that is the following. If a person is a host, we figure out which of their podcast they've spent the most total time hosting (the sum of the durations of guest appearances) and assign to them the first-listed category of that podcast. If a person is not a host and only a guest, we figure out which podcast they've spend the most time on (again, the sum of the durations of guest appearances) and assign to them the first-listed category of that podcast. We plot this below as a bar chart, and we chose to use a logarithmic y-axis due to the large range of number of people for different categories.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/8/?share_key=oU9SNwUBf2Bl2KSc3aHxam" target="_blank" title="category_bar_chart" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/8.png?share_key=oU9SNwUBf2Bl2KSc3aHxam" alt="category_bar_chart" style="max-width: 100%;width: 850px;"  width="850" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:8" sharekey-plotly="oU9SNwUBf2Bl2KSc3aHxam" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Category Mixing:</h2>
+                <p>Constructing a network graph where guests form direct connections with each of the hosts of podcast they appear on (such that all nodes are people, no podcast nodes), we can study the category mixing frequencies. That is, the frequency of links between people of the same or different categories. Due to the way each person's category is assigned, as explained above, it is not surprising that most of links in this network are between people of the same category. We do, however see that 'Comedy' has plenty of connections with 'Society & Culture', 'TV & Film', and 'Sports & Recreation'. We also see strong crossovers between 'Science & Medicine' and 'Society & Culture', 'Health' and 'Sports & Recreation', 'Business' and 'Education', and 'Arts' and 'TV & Film', all of which seem to intuitively make sense in term of overlap of the content of those categories.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/6/?share_key=PndNEZGc3LcfNbEHWHyHbs" target="_blank" title="category_matrix" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/6.png?share_key=PndNEZGc3LcfNbEHWHyHbs" alt="category_matrix" style="max-width: 100%;width: 850px;"  width="850" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:6" sharekey-plotly="PndNEZGc3LcfNbEHWHyHbs" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Average Bias per Category:</h2>
+                <p>Now that both people and podcasts have categories, we can look at the categorical bias for each podcast. The categorical bias describes the difference in fraction of a podcasts guests whose assigned category matches the first-listed category for that podcast from the fraction of all the people in the network whose category is the same as the podcasts first-listed category. The formal mathematical definition is given <a href="/advanced/definitions/#bias">here</a>. If the podcast's guest's category distribution matched that of the whole network, their category bias would be 1.0. We calculated the bias for each podcast, then calculated the average podcast's category bias per category and plotted here. 'Comedy', 'Society & Culture', and 'Education' show consistenly high category biases. 'Arts' has a very low category bias because of the podcast <a href="/podcasts/58/">Off Camera with Sam Jones</a>, which lists its first category as 'Arts' but mostly has guests who are celebrities and actors with categories of 'TV & Film' and 'Comedy' primarily.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/14/?share_key=n8Ms8VsEh95EqELCtYNRNq" target="_blank" title="category_bias" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/14.png?share_key=n8Ms8VsEh95EqELCtYNRNq" alt="category_bias" style="max-width: 100%;width: 850px;"  width="850" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:14" sharekey-plotly="n8Ms8VsEh95EqELCtYNRNq" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+
+
+    </main>
+
+
+    
+
+
+    <!-- jQuery -->
+
+<!--     <script href="{% static 'jquery.js' %}"></script> -->
+<!--     <script src="../static/jquery.js"></script> -->
+
+    <!-- Bootstrap Core JavaScript -->
+<!--     <script href="{% static 'bootstrap.min.js' %}"></script> -->
+
+
+
+
+
+{% endblock %}

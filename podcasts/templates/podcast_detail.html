@@ -1,0 +1,176 @@
+{% extends 'base1.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+    <main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+		<h1><u>{{podcast.name}}<br></u></h1>
+		<div class="row">
+			<div class="col">
+				<div class="card mb-4 box-shadow">
+					<div class="card-body">
+						<center><img src="{{podcast.imgurl}}" height="300" align="middle"></center>
+					</div>
+				</div>
+			</div>
+			<div class="col">
+				<div class="card mb-4 box-shadow">
+				<div class="card-body">
+					<h4><u>Description</u>:</h4> <br><h6>{{podcast.description}}</h6>
+				</div>
+				</div>
+			</div>
+			<div class="col-5">
+				<div class="card mb-4 box-shadow">
+					<div class="card-body">
+					<h4>Similar Podcasts (by guests)</h4>
+					<table class="people table table-striped table-sm">
+						<tbody>
+							{% for sim in similar %}
+								{% if sim.podcast1 == podcast.name %}
+								<tr>
+									<td><a href="/podcasts/{{sim.podcast2_id}}/">{{sim.podcast2}}</a></td>
+								</tr>
+								{% endif %}
+							{% endfor %}
+						</tbody>
+					</table>
+					</div>
+				</div>
+			</div>
+
+		</div>
+		<div class="row">
+			<div class="col">
+				<div class="card mb-4 box-shadow">
+					<div class="card-body">
+						<br><h4 style="text-align:center">Hosted by:<br></h4>
+						{% for host in podcast.host_list %}
+							{% for tuple in host %}
+								{% if forloop.counter == 1 %}
+									<h6 style="text-align:center"><a href="/rankings/{{tuple}}">
+								{% else %}
+									{{tuple}}</a></h6>
+								{% endif %}
+							{% endfor %}
+						{% endfor %}
+						<br><br><h4 style="text-align:center">Categories:<br></h4>
+						{% for cat in podcast.cat_list %}
+							<h6 style="text-align:center">{{cat}}</h6>
+						{% endfor %}
+						<br><br>
+					</div>
+				</div>
+			</div>
+			<div class="col">
+				<div class="card mb-4 box-shadow">
+					<div class="card-body">
+						<h4><u>Podcast Info</u>:</h4><br>
+						<table class="people table table-striped table-sm">
+							<tbody>
+								<tr>
+									<td>Currently Active<sup><a href="/advanced/definitions/#Currently_active">i</a></sup>:</td><td>	{% if podcast.active %}
+																		Yes
+																	{% else %}
+																		No
+																	{% endif %}</td>
+								</tr>
+								<tr>
+									<td>Avg Episode Freq: </td><td>{{podcast.avg_day_diff}} days</td>
+								</tr>
+								<tr>
+									<td>Avg Episode Length: </td><td>{{podcast.avg_ep_lengths}}</td>
+								</tr>
+								<tr>
+									<td>Total Guests: </td><td>{{podcast.num_guests}}</td>
+								</tr>
+								<tr>
+									<td>Unique Guests<sup><a href="/advanced/definitions/#Unique_guests">i</a></sup>: </td><td>{{podcast.num_unique}}</td>
+								</tr>
+								<tr>
+									<td>Premier Date: </td><td>{{podcast.date}}</td>
+								</tr>
+							</tbody>
+						</table>
+						<h4><u>Network Info</u>:</h4><br>
+						<table class="people table table-striped table-sm">
+							<tbody>
+								<tr>
+									<td>Category Bias<sup><a href="/advanced/definitions/#Closeness_centrality">i</a></sup>: </td><td>{{podcast.cat_bias}}</td>
+								</tr>
+								<tr>
+									<td>Closeness Centrality Rank<sup><a href="/advanced/definitions/#Closeness_centrality">i</a></sup>: </td><td>{{podcast.close_rank}}</td>
+								</tr>
+								<tr>
+									<td>Betweenness Centrality Rank<sup><a href="/advanced/definitions/#Betweenness_centrality">i</a></sup>: </td><td>{{podcast.bt_rank}}</td>
+								</tr>
+								<tr>
+									<td>Degree Centrality Rank<sup><a href="/advanced/definitions/#Degree_centrality">i</a></sup>: </td><td>{{podcast.degree_rank}}</td>
+								</tr>
+								<tr>
+									<td>Hub Leader Score<sup><a href="/advanced/definitions/#Degree_centrality">i</a></sup>: </td><td>{{podcast.hub_leader_score}}</td>
+								</tr>
+								<tr>
+									<td>New Leader Score<sup><a href="/advanced/definitions/#Degree_centrality">i</a></sup>: </td><td>{{podcast.bt_diff_leader_score}}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="col">
+				<div class="card mb-4 box-shadow">
+					<div class="card-body">
+						<table class="people table table-striped table-sm">
+							<h4>Guest Predictions:<br></h4>
+							<thead>
+								<tr>
+									<th>Person</th>
+									<th>Predicted Probability</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for pred in preds|slice:":16" %}
+									<tr>
+										<td><a href="/rankings/{{pred.person_id}}/">{{pred.guest}}</a></td>
+										<td>{{pred.prob}}</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<div class='people panel panel-default table-responsive'>
+            <h2>Guest Appearances</h2>
+            <table class="people table table-striped table-sm">
+                <thead>
+                    <tr>
+                        <th>Guests</th>
+                        <th>Total Duration (DAYS:HOURS:MIN:SEC)</th>
+                        <th>Number of Appearances</th>
+                        <th>Most Recent Appearance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for durations in durations %}
+                    {% if durations.podcast == podcast.name %}
+                    <tr>
+                        <td><a href="/rankings/{{durations.person_id}}/">{{durations.guests}}</a></td>
+                        <td>{{durations.hours}}</td>
+                        <td>{{durations.count}}</td>
+                        <td>{{durations.date}}</td>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+        </div>
+
+	</main>
+
+{% endblock %}

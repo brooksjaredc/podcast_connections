@@ -1,0 +1,117 @@
+{% extends 'base5.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+
+
+    <main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced">Graphs</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/centrality">Centrality</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/evolution">Evolution</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/categories">Categories</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/definitions">Definitions</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="#">Predictions</a>
+            </li>
+        </ul>
+
+        <h2><br>Future Link Predictions:</h2>
+        <div class="col-lg-9">
+            <p>Using my podcast dataset, I generated a set of predictive features for every pair of podcast and guest who were not already linked. I generate this set for all the data before January 1st, 2018 and used the data from then to now to label the set with 1 if they pair became a link and 0 if it didn't. This gave me a labeled dataset that I then split into a training and test set with a 70/30 split, ready for supervised learning. I ran the training set through several machine learning algorithms and determined that a Multilayer Perceptron classifier performed the best. I found the best performance using three hidden layers of 100 nodes each.</p>
+
+            <p>Since I wasn't concerned with classifying future predictions with a strict yes or no, but instead cared more about the relative probabilities of the predictions, my chosen scoring metric was the <a href="https://en.wikipedia.org/wiki/Receiver_operating_characteristic">area under the ROC curve</a>, which looks at the <a href="https://en.wikipedia.org/wiki/Sensitivity_and_specificity">True Positive and False Positive rates</a> over a range of probability thresholds for predicting yes or no. The ROC curve is shown for the test set for this ML algorithm below. The AUC score is simply the area under this curve. A perfect algorithm would produce a curve that went from (0,0) to (0,1) then to (1,1), with an AUC of 1. An algorithm that was no better than random guessing would lie along the dotted diagonal line and give an AUC of 0.5. The algorithm used here gets an AUC of 0.91.</p>
+
+            <p>The probability threshold cutoff that I use is 0.03, shown by the red circle in the ROC curve figure below. This limits the number of positive future predictions to 3650. The distribution of probabilities in the test set is compared to that of the future predictions below in a histogram. Below that is listed the set of True Positives in the test set. The distributions are very similar up to 0.12. The test set has far more predictions above a probability of 0.12, and the future predictions have no predictions above 0.16.</p>
+
+            <p>Due to the fact that I am predicting future guests, any and all of the False Positives in the testing set may someday become True Positives. Therefore, using the same trained model, we would expect the AUC to increase over time as we updated the dataset.</p>
+
+            <p>I used a large number of predictors, many of which are different ways of measuring the same things, so the next step would be to find correlations between features, remove redundant ones, or possibly perform a <a href="https://en.wikipedia.org/wiki/Principal_component_analysis">Principal component analysis</a>. That way I would be able to use a smaller training set that takes less time to generate and train the model while maintaining similar performance scores.</p>
+
+        </div>
+
+<!--         <div class="container"> -->
+            <div class="row">
+                <div class="col-lg-6 col-sm-6">
+                    <h4>Model Performance:<br></h4>
+                    <center><img class="card-img-top" align="middle" style="width: 85%; height: 100%" src='{% static "ROC_curve.png" %}' alt="ROC curve"></center>
+                    <br><br>
+                    <div>
+                        <a href="https://plot.ly/~brooksjaredc/38/?share_key=uH1CwQq7XX2KUHVizaetLc" target="_blank" title="probs_hist" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/38.png?share_key=uH1CwQq7XX2KUHVizaetLc" alt="probs_hist" style="max-width: 100%;width: 600px;"  width="600" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                        <script data-plotly="brooksjaredc:38" sharekey-plotly="uH1CwQq7XX2KUHVizaetLc" src="https://plot.ly/embed.js" async></script>
+                    </div>
+                    <br><br>
+                    <h4>True Positives in test set:<br></h4>
+                    <table class="people table table-striped table-sm">
+                        <thead>
+                            <tr>
+                                <th>Podcast</th>
+                                <th>Person</th>
+                                <th>Predicted Probability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for true in truepos|slice:":200" %}
+                                <tr>
+                                    <td><a href="/podcasts/{{true.podcast_id}}/">{{true.podcast}}</a></td>
+                                    <td><a href="/rankings/{{true.person_id}}/">{{true.guest}}</a></td>
+                                    <td>{{true.test_prob}}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-lg-6 col-lg-offset-2 col-sm-6">
+                    <h4>Predictions:<br></h4>
+                    <table class="people table table-striped table-sm">
+                        <thead>
+                            <tr>
+                                <th>Podcast</th>
+                                <th>Person</th>
+                                <th>Predicted Probability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pred in preds|slice:":4000" %}
+                                <tr>
+                                    <td><a href="/podcasts/{{pred.podcast_id}}/">{{pred.podcast}}</a></td>
+                                    <td><a href="/rankings/{{pred.person_id}}/">{{pred.guest}}</a></td>
+                                    <td>{{pred.prob}}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+<!--         </div> -->
+
+    </main>
+
+
+    
+
+
+    <!-- jQuery -->
+
+<!--     <script href="{% static 'jquery.js' %}"></script> -->
+<!--     <script src="../static/jquery.js"></script> -->
+
+    <!-- Bootstrap Core JavaScript -->
+<!--     <script href="{% static 'bootstrap.min.js' %}"></script> -->
+
+
+
+
+
+{% endblock %}

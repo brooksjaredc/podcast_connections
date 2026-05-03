@@ -1,0 +1,148 @@
+{% load staticfiles %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+<!--     <link rel="icon" href="../../../../favicon.ico"> -->
+
+    <script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+    <script src="http://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+
+
+    <link rel="stylesheet" href="https://getbootstrap.com/docs/4.0/examples/jumbotron/jumbotron.css">
+<!--     <link rel="stylesheet" href="https://getbootstrap.com/docs/4.0/examples/dashboard/dashboard.css"> -->
+    <link rel="icon" type="image/png" href="{% static 'icons8-mind-map-50.png' %}?v=1" />
+    <title>Six Degrees to Joe Rogan</title>
+
+    <!-- Bootstrap core CSS -->
+<!--     <link href="../../../../dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+    <!-- Custom styles for this template -->
+<!--     <link href="jumbotron.css" rel="stylesheet"> -->
+  </head>
+
+  <body>
+
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark flex-md-nowrap">
+        <a class="navbar-brand col-sm-3 col-md-3" href="https://brooksjaredc.github.io/">Jared Brooks</a>
+<!--       <a class="navbar-brand" href="#">Navbar</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button> -->
+
+      <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/podcasts">Podcasts</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/rankings">People</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/six_degrees">Six Degrees</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/common">Guests in Common</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/advanced">Advanced</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/donate">Donate</a>
+          </li>
+<!--           <li class="nav-item">
+            <a class="nav-link disabled" href="#">Disabled</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="http://example.com" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Dropdown</a>
+            <div class="dropdown-menu" aria-labelledby="dropdown01">
+              <a class="dropdown-item" href="#">Action</a>
+              <a class="dropdown-item" href="#">Another action</a>
+              <a class="dropdown-item" href="#">Something else here</a>
+            </div>
+          </li>
+        </ul> -->
+<!--         <form class="form-inline my-2 my-lg-0">
+          <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+        </form> -->
+      </div>
+    </nav>
+
+    <main role="main">
+
+      <!-- Main jumbotron for a primary marketing message or call to action -->
+      <div class="jumbotron">
+        <div class="container">
+          <h1 class="display-3">Six Degrees to Joe Rogan</h1>
+          <h3>A Podcast Network Analysis</h3>
+          <p>This is a study of the interconnected network of podcast hosts and guests, named for Joe Rogan, who is particularly central in the network, given that he has released over a thousand episodes with interviews with people from all walks of life. This website can be used as a podcast discovery tool where you can see all the guests of various podcasts, and all the podcasts that each guest has been on. You can also explore the various connections between podcast, hence the <a href="https://en.wikipedia.org/wiki/Six_degrees_of_separation">"Six Degrees"</a>. There are more indepth explorations into this dataset explored in the <a href="/advanced">Advanced</a> section.<br><br> I created this website for my own curiosity, and to practice data science skills. You can contact me <a href="https://brooksjaredc.github.io/contact/">here</a>, or if you want to show your appreciation for this free product, you can do so <a href="/donate">here</a>.</p>
+<!--           <p><a class="btn btn-primary btn-lg" href="#" role="button">Learn more &raquo;</a></p> -->
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Example row of columns -->
+        <div class="row">
+          <div class="col-md-4">
+            <h2>Discovery</h2>
+            <p>Discovering new podcasts has never been easier! You can scroll through all the guests of each <a href="/podcasts">podcast</a>, and for each <a href="/rankings">guest</a> you can see all the different podcasts they've been on. Certain stats and extra bits of info are also included. Check it out!</p>
+            <p><a class="btn btn-secondary" href="/podcasts" role="button">Podcasts &raquo;</a>  <a class="btn btn-secondary" href="/rankings" role="button">People &raquo;</a></p>
+          </div>
+          <div class="col-md-4">
+            <h2>Connections</h2>
+            <p>Ever played the movie trivia game "Six Degrees to Kevin Bacon"? Try our <a href="/six_degrees">Six Degrees</a> tool to discover the shortest connection between any two people in the network. Also, you can see the overlap in guests between any two guests with our <a href="/common">Guests in Common</a> tool. Give it a try!</p>
+            <p><a class="btn btn-secondary" href="/six_degrees" role="button">Six Degrees &raquo;</a> <a class="btn btn-secondary" href="/common" role="button">Guests in Common &raquo;</a></p>
+          </div>
+          <div class="col-md-4">
+            <h2>Advanced</h2>
+            <p>Want to learn more interesting details about the interconnected world of podcasts? In the <a href="/advanced">Advanced</a> section we delve into structure of the podcast network and attempt to derive some useful insights, predict future guest appearances, and more!</p>
+            <p><a class="btn btn-secondary" href="/advanced" role="button">Advanced &raquo;</a></p>
+          </div>
+        </div>
+
+        <hr>
+
+      </div> <!-- /container -->
+
+    </main>
+
+    <footer class="container">
+        <p>Created by <a href="https://brooksjaredc.github.io/">Jared Brooks</a>
+      <!-- <p>&copy; Company 2017-2018</p> -->
+    </footer>
+
+    <!-- Bootstrap core JavaScript
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<!--     <script>window.jQuery || document.write('<script src="../../../../assets/js/vendor/jquery-slim.min.js"><\/script>')</script>
+    <script src="../../../../assets/js/vendor/popper.min.js"></script>
+    <script src="../../../../dist/js/bootstrap.min.js"></script> -->
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.3/js/bootstrap.min.js" integrity="sha384-a5N7Y/aK3qNeh15eJKGWxsqtnX/wWdSZSKp+81YjTmS15nvnvxKHuzaWwXHDli+4" crossorigin="anonymous"></script>
+
+
+
+
+
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons/dist/feather.min.js"></script>
+    <script>
+      feather.replace()
+    </script>
+
+  </body>
+</html>

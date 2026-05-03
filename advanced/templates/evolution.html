@@ -1,0 +1,113 @@
+{% extends 'base5.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+
+
+    <main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced">Graphs</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/centrality">Centrality</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="#">Evolution</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/categories">Categories</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/definitions">Definitions</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/predictions">Predictions</a>
+            </li>
+        </ul>
+
+        <div class="col-lg-8">
+            <h2><br>Evolution of the Network:</h2>
+            <p>Since every podcast episode comes with a release date, we can track the changes in measures of the network over time. While there are a handful of podcasts in the network that were releasing episodes as early as 2005, podcasting didn't really take off until 2010. Therefore, all the evolution plots below start at the beginning of 2010. From 2010 to 2015 we see significant growth and rapid changes in centrality scores. From 2015 onwards, however, there is a marked increase in stability and a converging of values.</p>
+        </div>
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Global Measures:</h2>
+                <p>The first two rows show the growth of the number of people and podcasts, respectively, in the network. They both have smooth growth rates, and the curve showing the number of people is reasonably well fit by an exponential. If we extrapolate the fit exponential equation, we predict that there will be over 22,000 people by the year 2020. At the start of 2015, when the stability of network measures suddenly increases, there is no significant jump in either the number of people nor the number of podcasts, which are just below 4000 and 80, respectively. Since then, the number of people has tripled and the number of podcasts has doubled. <br><br> The density of the network, which compares the number of links to the set of all possible links, is steadily decreasing over time. This implies that the rate at which people are being added to the network is faster than the rate at which existing nodes (people already in the network) are adding new links. <br><br> The average shortest path between all possible pairs of nodes grew to just over 4 by 2011 and has stayed there relatively stably since then. This implies that the diameter of the network is not changing too much and that large clusters and cliques are not having a significant impact on the structure of the network. <br><br> The transitivity and the average clustering coefficient, the last two rows in the plot, are two ways of measuring the global clustering properties of the network. Both have very low values due to the fact that guest cannot directly link to other guests, only to hosts. Therefore, these clustering measures are determined by the frequency of podcast hosts being guests on other podcasts. Both of these measures also show the same decreased variability after 2015 discussed above.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/16/?share_key=tYkgFV9yqOdRhhjpju66za" target="_blank" title="evolution_of_measures" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/16.png?share_key=tYkgFV9yqOdRhhjpju66za" alt="evolution_of_measures" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:16" sharekey-plotly="tYkgFV9yqOdRhhjpju66za" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Pagerank Evolution:</h2>
+                <p>Here we are plotting the chaning Pageranks for the people with the current top ten Pageranks. We see the high variability before 2015, then much smoother curves after 2015. Also, after 2015 all the Pageranks are decreasing, as new podcasts with new hosts enter the network and dilute the pagerank scores. <a href="/rankings/0/">Joe Rogan</a> clearly has by far the largest Pagerank. <a href="/rankings/1/">Duncan Trussell</a>, who is not nearly as central by other measures, has such a high Pagerank due to the fact that he has been on <a href="/podcasts/0/">The Joe Rogan Experience</a> 45 times for a total time of almost 5 days, and <a href="/rankings/0/">Joe Rogan</a> has been on <a href="/podcasts/1/">The Duncan Trussell Family Hour</a> 15 times for a total time of almost a day and a half. These very strong mutual links boost <a href="/rankings/1/">Duncan Trussell</a>'s score significantly.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/18/?share_key=dLNsBE3LlzLWhIRXnWvg51" target="_blank" title="pr_evol" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/18.png?share_key=dLNsBE3LlzLWhIRXnWvg51" alt="pr_evol" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:18" sharekey-plotly="dLNsBE3LlzLWhIRXnWvg51" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Authority Score Evolution:</h2>
+                <p>The authority scores evolutions are smoother than those of Pagerank, but show the same decrease in variability after 2015. <a href="/rankings/3/">Chris Hardwick</a>, host of <a href="/podcasts/7/">ID10T with Chris Hardwick</a>, had by far the highest authority score from 2012 to early 2014, as consistenly had celebrities and comedians as guests more than twice a week. This time period was relatively early in the podcast network, when it was relatively easier to "shine" in the podcast world, but by 2015 there were enough podcasts to dilute <a href="/rankings/3/">Chris Hardwick</a>'s authority score. <br><br> In this plot there are three pairs of people whose curves are almost completely overlapping, where all three pairs are co-hosts of a particular podcast. <a href="/rankings/13/">Cameron Esposito</a> and <a href="/rankings/18/">Rhea Butcher</a> are co-hosts of <a href="/podcasts/128/">Put Your Hands Together with Cam and Rhea</a>, so their authority scores are overlapping until about 2018, due to <a href="/rankings/13/">Cameron Esposito</a> starting her own podcast, <a href="/podcasts/157/">QUEERY with Cameron Esposito</a>, in mid-2017. Similarly, <a href="/rankings/4/">Jesse Thorn</a> and <a href="/rankings/7/">Jordan Morris</a> co-host <a href="/podcasts/75/">Jordan, Jesse GO!</a> and have overlapping authority scores until mid-2016 when <a href="/rankings/4/">Jesse Thorn</a> started his own podcast, <a href="/podcasts/76/">Bullseye with Jesse Thorn</a>. <a href="/rankings/26/">Ryan Sickler</a> and <a href="/rankings/27/">Jay Larson</a>, co-hosts of <a href="/podcasts/72/">The CrabFeast with Ryan Sickler and Jay Larson</a>, have exactly overlapping authority scores the whole time.
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/22/?share_key=YljWbb8fXAGi5GXi4XdgJr" target="_blank" title="auths_evol" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/22.png?share_key=YljWbb8fXAGi5GXi4XdgJr" alt="auths_evol" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:22" sharekey-plotly="YljWbb8fXAGi5GXi4XdgJr" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Hub Score Evolution:</h2>
+                <p>The most outstanding feature in this figure is the spike in the hub scores of <a href="/rankings/167/">Moshe Kasher</a> and <a href="/rankings/11798/">Eddie Pepitone</a> in late 2010 that lasts until 2013. Since we are only showing the evolution of the hub scores of the <em>current</em> top ten, there may be others in this time period that had similar scores but are no longer in the top ten. From 2013 to 2015 there is signifcant variability that dies down by 2015. </p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/24/?share_key=2Mz85JMo1cstFYj2zZTpLz" target="_blank" title="hubs_evol" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/24.png?share_key=2Mz85JMo1cstFYj2zZTpLz" alt="hubs_evol" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:24" sharekey-plotly="2Mz85JMo1cstFYj2zZTpLz" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Closeness Centrality Evolution:</h2>
+                <p>The closeness centrality scores are the only ones that are, for the most part, monotonically increasing. The growth rates of the closeness centrality decreases after 2015, but the variability seems rather constant. Also, unlike the other measures, they continue to increase post-2015. The closeness centrality is a measure that is not <em>diluted</em> by the addition of new people into the network. <br><br> <a href="/rankings/3/">Chris Hardwick</a> has the highest closeness centrality from the beginning until early 2017 when he is surpassed by <a href="/rankings/0/">Joe Rogan</a>, and then surpassed again in early 2018 by <a href="/rankings/12/">Pete Holmes</a>.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/20/?share_key=cHeQIHu9iuFZlYPjgcFrrq" target="_blank" title="close_evol" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/20.png?share_key=cHeQIHu9iuFZlYPjgcFrrq" alt="close_evol" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:20" sharekey-plotly="cHeQIHu9iuFZlYPjgcFrrq" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+    </main>
+
+
+    
+
+
+    <!-- jQuery -->
+
+<!--     <script href="{% static 'jquery.js' %}"></script> -->
+<!--     <script src="../static/jquery.js"></script> -->
+
+    <!-- Bootstrap Core JavaScript -->
+<!--     <script href="{% static 'bootstrap.min.js' %}"></script> -->
+
+
+
+
+
+{% endblock %}

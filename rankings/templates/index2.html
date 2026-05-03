@@ -1,0 +1,140 @@
+{% extends 'base2.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+    <main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+            <div class="row">
+                <div class="col">
+                    <div class="card mb-4 box-shadow">
+                        <div class="card-body">
+                            <h4>Number of people: {{num_people}}<br><br></h4>
+                            <h4>Number of hosts: 209<br><br></h4>
+                            <h4>Avg Episode length: 1hr 19mins<br></h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card mb-4 box-shadow">
+                        <div class="card-body">
+                            <!-- <h4>Figure</h4> -->
+                            <center><img class="card-img-top" align="middle" style="width: 100%; height: 100%" src='{% static "visits_per_podcast_per_guest_hist.png" %}' alt="hist"></center>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card mb-4 box-shadow">
+                        <div class="card-body">
+                            <h4>Search People</h4><br>
+                            <form action="search/" method="get" id="name">
+                                {% csrf_token %}
+                                {{ search_form }}
+                                <input type="submit" value="Search" />
+                            </form>
+                            <br>
+                            {% if searched %}
+                                {% if found %}
+                                    <h6><a href="/rankings/{{name_id}}">{{name}}</a></h6>
+                                {% else %}
+                                    <h6>Sorry, we couldn't find that person.<br><br><br>Did you mean <a href="/rankings/{{name_id}}">{{name}}</a>?</h6>
+                                {% endif %}
+                            {% endif %}
+                            <br><br><br>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br><br><br>
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+            <h2 class="h2">{{rank}}<sup><a href="{{rank_link}}">i</a></sup></h2>
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <span data-feather="bar-chart"></span>
+                Order People by:
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownMenu2">
+                <form action="sort/" method="get" id="sort">
+                    <select name="cent">
+                        <option value="pr">Pagerank</option>
+                        <option value="hub">Hub</option>
+                        <option value="auth">Authority</option>
+                        <option value="deg">Degree</option>
+                        <option value="bt">Betweenness</option>
+                        <option value="close">Closeness</option>
+                    </select>
+<!--                 <button class="dropdown-item" type="button" form="sort" formaction="sort/" value="pr">Pagerank</button>
+                <button class="dropdown-item" type="button" form="sort" formaction="sort/" value="hub">Hub</button>
+                <button class="dropdown-item" type="button" form="sort" formaction="sort/" value="auth">Authority</button>
+                <button class="dropdown-item" type="button" form="sort" formaction="sort/" value="deg">Degree</button>
+                <button class="dropdown-item" type="button" form="sort" formaction="sort/" value="bt">Betweenness</button>
+                <button class="dropdown-item" type="button" form="sort" formaction="sort/" value="close">Closeness</button> -->
+                    <input type="submit">
+                </form>
+            </div>
+          </div>
+        </div>
+        <div class='people panel panel-default table-responsive'>
+            
+            <table class="people table table-striped table-sm">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Host of</th>
+                        <th>Guest on</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for person in people|slice:":100" %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td><a href="/rankings/{{person.person_id}}">{{person.name}}</a></td>
+                        {% if person.host_podcast == '' %}
+                            <td></td>
+                        {% endif %}
+                        {% for podcast in podcasts%}
+                            {% if podcast.name == person.host_podcast %}
+                                <td><a href="/podcasts/{{podcast.podcast_id}}">{{person.host_podcast}}</a></td>
+                            {% endif %}
+                        {% endfor %}
+                        {% if person.guest_podcast == '' %}
+                            <td></td>
+                        {% endif %}
+                        {% for podcast in podcasts%}
+                            {% if podcast.name == person.guest_podcast %}
+                                <td><a href="/podcasts/{{podcast.podcast_id}}">{{person.guest_podcast}}</a></td>
+                            {% endif %}
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+
+
+
+
+
+
+
+
+                </tbody>
+            </table>
+            
+        </div>
+    </main>
+
+
+    
+
+
+    <!-- jQuery -->
+
+<!--     <script href="{% static 'jquery.js' %}"></script> -->
+<!--     <script src="../static/jquery.js"></script> -->
+
+    <!-- Bootstrap Core JavaScript -->
+<!--     <script href="{% static 'bootstrap.min.js' %}"></script> -->
+
+
+
+
+
+{% endblock %}

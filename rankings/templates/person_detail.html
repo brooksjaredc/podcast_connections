@@ -1,0 +1,126 @@
+{% extends 'base2.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+    <main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+		<h1>{{person.name}}<br></h1>
+		<div class="row">
+			<div class="col-sm">
+				<div class="card mb-4 box-shadow">
+					<div class="card-body">
+						<h4>Host of:<br><br></h4>
+						{% for podcast in person.host_list %}
+							{% for podcasts in podcasts%}
+								{% if podcasts.name == podcast %}
+									<h6 style="text-indent: 40px"><a href="/podcasts/{{podcasts.podcast_id}}">{{podcast}}</a><br><br></h6>
+								{% endif %}
+							{% endfor %}
+						{% endfor %}
+						<h4><br>Top Category:<br><br></h4>
+						<h6 style="text-indent: 40px">{{person.top_category}}</h6>
+					</div>
+				</div>
+<!-- 			</div>
+			<div class="col-sm"> -->
+				<div class="card mb-4 box-shadow">
+					<div class="card-body">
+						<table class="people table table-striped table-sm">
+							<thead><h4>Network Centrality Rankings</h4></thead>
+							<tbody>
+								<tr>
+									<td>Pagerank Rank<sup><a href="/advanced/definitions/#Pagerank">i</a></sup>:</td>
+									{% if host %}
+										<td>{{person.pr_rank}}</td>
+									{% else %}
+										<td>NA</td>
+									{% endif %}
+								</tr>
+								<tr>
+									<td>Hub Rank<sup><a href="/advanced/definitions/#HITS">i</a></sup>:</td>
+									<td>{{person.hub_rank}}</td>
+								</tr>
+								<tr>
+									<td>Authority Rank<sup><a href="/advanced/definitions/#HITS">i</a></sup>:</td>
+									{% if host %}
+										<td>{{person.auth_rank}}</td>
+									{% else %}
+										<td>NA</td>
+									{% endif %}
+								</tr>
+								<tr>
+									<td>Closeness Centrality Rank<sup><a href="/advanced/definitions/#Closeness_centrality">i</a></sup>:</td>
+									<td>{{person.close_rank}}</td>
+								</tr>
+								<tr>
+									<td>Betweenness Centrality Rank<sup><a href="/advanced/definitions/#Betweenness_centrality">i</a></sup>:</td>
+									<td>{{person.bt_rank}}</td>
+								</tr>
+								<tr>
+									<td>Degree Centrality Rank<sup><a href="/advanced/definitions/#Degree_centrality">i</a></sup>:</td>
+									<td>{{person.degree_rank}}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm">
+				<div class="card mb-4 box-shadow">
+					<div class="card-body">
+						<table class="people table table-striped table-sm">
+							<h4>Podcast Predictions:<br></h4>
+							<thead>
+								<tr>
+									<th>Podcast</th>
+									<th>Predicted Probability</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for pred in preds|slice:":16" %}
+									<tr>
+										<td><a href="/podcasts/{{pred.podcast_id}}/">{{pred.podcast}}</a></td>
+										<td>{{pred.prob}}</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm">
+			<div class="card mb-4 box-shadow"></div>
+		</div>
+
+		<br><br>
+
+        <div class='people panel panel-default table-responsive'>
+        	<h2>Guest Appearances</h2>
+            
+            <table class="people table table-striped table-sm">
+                <thead>
+                    <tr>
+                        <th>Podcast</th>
+                        <th>Total Duration (DAYS:HOURS:MIN:SEC)</th>
+                        <th>Number of Appearances</th>
+                        <th>Most Recent Appearance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for durations in durations %}
+                    <tr>
+                        <td><a href="/podcasts/{{durations.podcast_id}}/">{{durations.podcast}}</a></td>
+                        <td>{{durations.hours}}</td>
+                        <td>{{durations.count}}</td>
+                        <td>{{durations.date}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+        </div>
+
+	</main>
+
+{% endblock %}

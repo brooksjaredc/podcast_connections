@@ -1,0 +1,133 @@
+{% extends 'base5.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+
+
+    <main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced">Graphs</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="#">Centrality</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/evolution">Evolution</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/categories">Categories</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/definitions">Definitions</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/predictions">Predictions</a>
+            </li>
+        </ul>
+
+        <div class="col-lg-8">
+            <h2><br>Distributions of Centrality measures:</h2>
+            <p>Since the different centrality measures have different ranges and distribution shapes, we thought it would be more helpful to list the rankings of those centrality measures on individual people's and podcast's pages, rather than give the raw score and force the reader to come to this page to see how that score compares with other's scores. Still, it is usefull and interesting to view the different distribution shapes to help the reader understand what is being communicated by the various centrality measures. We also include the two Podcast Leader Score distributions.</p>
+        </div>
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Pagerank Histogram:</h2>
+                <p>The pagerank score must be computed from a directed network, that is, where links point one way. The directed network for this podcast dataset has guests pointing at hosts of podcasts they have been on. Therefore, only hosts get non-zero pagerank scores, and this figure shows the distribution of hosts' pagerank scores. There is a wide range of pagerank scores, with the top two, <a href="/rankings/0/">Joe Rogan</a> and <a href="/rankings/1/">Duncan Trussell</a>, skewing the distribution. The best way to view the distribution, therefore, was to put the x-axis of pagerank scores on a logarithmic scale.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/26/?share_key=B4JJqwu79dQQblOJFHK5UN" target="_blank" title="pr_histogram" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/26.png?share_key=B4JJqwu79dQQblOJFHK5UN" alt="pr_histogram" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:26" sharekey-plotly="B4JJqwu79dQQblOJFHK5UN" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Authority Score Histogram:</h2>
+                <p>The Authority and Hub scores are computed together by the <a href="https://en.wikipedia.org/wiki/HITS_algorithm">HITS algorithm</a>, and uses the same directed network as does the pagerank score computation. Since nodes with high authority scores are defined to be those that are pointed to by nodes with high hub scores, and only hosts get "pointed at", all non-hosts get authority scores of zero, and so only hosts are shown in this distribution. The two at the top of this distribution are <a href="/rankings/13/">Cameron Esposito</a> and <a href="/rankings/18/">Rhea Butcher</a>, who together co-host the comedy podcast <a href="/podcasts/128/">Put Your Hands Together with Cam and Rhea</a>, which has had almost 500 different guests and releases a new episode roughly every two days.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/30/?share_key=rlDxLAM8J6YEscGd72dkPS" target="_blank" title="auths_histogram" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/30.png?share_key=rlDxLAM8J6YEscGd72dkPS" alt="auths_histogram" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:30" sharekey-plotly="rlDxLAM8J6YEscGd72dkPS" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Hub Score Histogram:</h2>
+                <p>The hubs scores include all people in the network. There is both a wide range of hub scores and a wide range in the frequency of ranges of hub scores, so the easiest way to view the distribution is on a log-log histogram. The low hub scores are populated by hosts who have not been guests on any podcast, such as <a href="/rankings/6/">Marshall Poe</a> and <a href="/rankings/125/">Ethan Klein</a>, and guests who have only been on one small podcast. The one spike above 1000 is due to guests who have only been on one of <a href="/rankings/6/">Marshall Poe</a>'s podcasts where he has on authors of various genres of books. The two people with the highest hub scores are <a href="/rankings/167/">Moshe Kasher</a> and <a href="/rankings/12/">Pete Holmes</a>.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/28/?share_key=s9UoUg6MuCVN2080ImdRD0" target="_blank" title="hubs_histogram" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/28.png?share_key=s9UoUg6MuCVN2080ImdRD0" alt="hubs_histogram" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:28" sharekey-plotly="s9UoUg6MuCVN2080ImdRD0" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Closeness Centrality Histogram:</h2>
+                <p>The closeness centrality has a mostly normal looking distribution (a peak in the center with roughly equal tails). The peak above 1400 is due to guests who have only been on one of <a href="/rankings/6/">Marshall Poe</a>'s podcasts, just as in the hub scores above.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/32/?share_key=OKtGMXE7qoLXBjO5tDcQHD" target="_blank" title="close_histogram" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/32.png?share_key=OKtGMXE7qoLXBjO5tDcQHD" alt="close_histogram" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:32" sharekey-plotly="OKtGMXE7qoLXBjO5tDcQHD" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Degree Centrality Histogram:</h2>
+                <p>Due to the wide range of degrees and frequencies of degrees, this distribution is best viewed on a log-log plot. When we do so, we see some clear structure. The left side shows a clear power-law distribution made up of guests. That power law is broken, however, on the right side where there is a clump of people at very high degree. This clump is largely made up of podcast hosts, who have a clearly separate distribution of degrees.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/36/?share_key=MWsbP6h4W4zYoDgTjYJH10" target="_blank" title="degree_histogram" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/36.png?share_key=MWsbP6h4W4zYoDgTjYJH10" alt="degree_histogram" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:36" sharekey-plotly="MWsbP6h4W4zYoDgTjYJH10" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Betweenness Centrality Histogram:</h2>
+                <p>Similar to the degree centrality distribution, the betweenness centrality distribution is best viewed in log-log, but the structure is less clear. The hosts have high betweenness centrality and so are clustered on the right, but there are many guests who have been on several podcasts and have similarly high betweenness centrality, so those two clumps are somewhat overlapping. At the low end there are plenty of guests who have only been on one or a few podcasts.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/34/?share_key=eissIBrCpWHKr8At3AxEgl" target="_blank" title="bt_histogram" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/34.png?share_key=eissIBrCpWHKr8At3AxEgl" alt="bt_histogram" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:34" sharekey-plotly="eissIBrCpWHKr8At3AxEgl" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Leadership Scores Histogram:</h2>
+                <p>I wanted a way to determine which podcasts were the most influential on other podcasts. That is, which are the podcasts that are first to have on certain popular guests. I measured this popularity in two ways: one was just the current hub score, a measure of current popularity; the other was the change in betweenness centrality from 2017 to 2018, a measure of increase in popularity and diversity of podcasts on which they appear. The majority of podcasts have a score of zero for both measures. The outlier with the Hub Leadership score above 8 is <a href="/podcasts/128/">Put Your Hands Together with Cam and Rhea</a>, and the two highest New Leadership scorers are <a href="/podcasts/148/">New Books in Biography</a> and <a href="/podcasts/0/">The Joe Rogan Experience</a>.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/40/?share_key=ib8Xacn6ZaAQMx1w7yeGZ5" target="_blank" title="leader_hist" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/40.png?share_key=ib8Xacn6ZaAQMx1w7yeGZ5" alt="leader_hist" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:40" sharekey-plotly="ib8Xacn6ZaAQMx1w7yeGZ5" src="https://plot.ly/embed.js" async></script>
+            </div>
+        </div>
+
+
+
+
+
+    </main>
+
+
+    
+
+
+    <!-- jQuery -->
+
+<!--     <script href="{% static 'jquery.js' %}"></script> -->
+<!--     <script src="../static/jquery.js"></script> -->
+
+    <!-- Bootstrap Core JavaScript -->
+<!--     <script href="{% static 'bootstrap.min.js' %}"></script> -->
+
+
+
+
+
+{% endblock %}

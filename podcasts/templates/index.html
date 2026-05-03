@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+<main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+
+
+	<h1>Podcast List um</h1>
+	<table>
+		<tbody>
+			{% for podcast in podcasts %}
+			<tr>{{podcast.name}}</tr>
+			<tr>{{podcast.host}}</tr>
+		</tbody>
+	</table>
+
+
+</main>
+
+{% endblock %}

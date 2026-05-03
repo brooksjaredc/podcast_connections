@@ -1,0 +1,63 @@
+{% extends 'base4.html' %}
+
+{% block content %}
+
+<main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+	<h1>Find the set of common guest for two podcasts</h1><br>
+	<form action="get_common/" method="get">
+		{% csrf_token %}
+		<select name="name1">
+			{% for podcast in podcasts %}
+				<option value="{{podcast.podcast_id}}">{{podcast.name}}</option>
+			{% endfor %}
+		</select>
+		<select name="name2">
+			{% for podcast in podcasts %}
+				<option value="{{podcast.podcast_id}}">{{podcast.name}}</option>
+			{% endfor %}
+		</select>
+		<input type="submit" value="Submit" />
+	</form>
+	<br><br><br>
+<!-- 	<h4>Name 1:</h4><h6> {{name1}}</h6>
+	<br><br>
+	<h4>Name 2:</h4><h6> {{name2}}</h6>
+	<br><br> -->
+	<h2>Guest in Common: </h2>
+	<table class="people table table-striped table-sm">
+		<thead>
+			<tr>
+				<th>Guest</th>
+				{% for podcast in podcasts %}
+					{% if id1 == podcast.podcast_id %}
+						<th>Time on {{podcast.name}}</th>
+						<th>Number of appearances on {{podcast.name}}</th>
+					{% endif %}
+				{% endfor %}
+				{% for podcast in podcasts %}
+					{% if id2 == podcast.podcast_id %}
+						<th>Time on {{podcast.name}}</th>
+						<th>Number of appearances on {{podcast.name}}</th>
+					{% endif %}
+				{% endfor %}
+			</tr>
+		</thead>
+		<tbody>
+			{% for durations1 in durations1 %}
+				{% for durations2 in durations2 %}
+					{% if durations1.guests == durations2.guests %}
+						<tr>
+							<td><a href="/rankings/{{durations1.person_id}}/">{{durations1.guests}}</a></td>
+							<td>{{durations1.hours}}</td>
+							<td>{{durations1.count}}</td>
+							<td>{{durations2.hours}}</td>
+							<td>{{durations2.count}}</td>
+						</tr>
+					{% endif %}
+				{% endfor %}
+			{% endfor %}
+		</tbody>
+	</table>
+</main>
+
+{% endblock %}

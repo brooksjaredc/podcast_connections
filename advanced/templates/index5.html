@@ -1,0 +1,70 @@
+{% extends 'base5.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+
+
+    <main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" href="#">Graphs</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/centrality">Centrality</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/evolution">Evolution</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/categories">Categories</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/definitions">Definitions</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/predictions">Predictions</a>
+            </li>
+        </ul>
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>Podcast Network Graph:</h2>
+                <p>Below is a plot of the podcast network graph. Podcasts are linked if they share at least one guest in common, and the strength of the links are determined by the number of common guests and their total time spent on each podcast. This is a version of a weighted <a href="https://en.wikipedia.org/wiki/Bipartite_network_projection">Bipartite Graph Projection</a>. The podcast nodes are colored by the number of other podcasts they share guests with. The placement of the nodes on the graph is set using the <a href="https://en.wikipedia.org/wiki/Force-directed_graph_drawing">Fruchterman-Reingold force-directed algorithm</a>, which plots nodes so that all the edges are of more or less equal length and there are as few crossing edges as possible. This has the effect of pulling more central nodes towards the center and less central nodes to the periphery.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/4/?share_key=o2mXOXSLBajIIoPKAcaE2q" target="_blank" title="podcast_network" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/4.png?share_key=o2mXOXSLBajIIoPKAcaE2q" alt="podcast_network" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:4" sharekey-plotly="o2mXOXSLBajIIoPKAcaE2q" src="https://plot.ly/embed.js" async></script>
+            </div>
+
+        </div>
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom">
+            <div class="col-lg-8">
+                <h2><br>People Network Graph:</h2>
+                <p>We can also plot a network graph of the people (hosts and guests) in the podcast network. Due to computational constraints, we cannot plot everyone in the network in one plot, so this plot only includes podcast hosts, and guests who have been on at least 3 different podcasts. This decreases the number of nodes from over 12,000 to under 1,300. We colored the nodes according to their assigned categories (see the <a href="/advanced/categories">categories page</a>), and we related the size of the node to its <a href="/advanced/definitions/#Pagerank">Pagerank</a>. We can see from this plot how the <a href="https://en.wikipedia.org/wiki/Force-directed_graph_drawing">Fruchterman-Reingold force-directed algorithm</a> pulled people of the same category into groups. This roughly matches what we see in the category mixing figure on the <a href="/advanced/categories">categories page</a>.</p>
+            </div>
+            <div>
+                <a href="https://plot.ly/~brooksjaredc/2/?share_key=cWOUvnl7gNQJQKAaCTmUKA" target="_blank" title="test_network" style="display: block; text-align: center;"><img src="https://plot.ly/~brooksjaredc/2.png?share_key=cWOUvnl7gNQJQKAaCTmUKA" alt="test_network" style="max-width: 100%;width: 1000px;"  width="1000" onerror="this.onerror=null;this.src='https://plot.ly/404.png';" /></a>
+                <script data-plotly="brooksjaredc:2" sharekey-plotly="cWOUvnl7gNQJQKAaCTmUKA" src="https://plot.ly/embed.js" async></script>
+            </div>
+
+
+        </div>
+    </main>
+
+
+    
+
+
+    <!-- jQuery -->
+
+<!--     <script href="{% static 'jquery.js' %}"></script> -->
+<!--     <script src="../static/jquery.js"></script> -->
+
+    <!-- Bootstrap Core JavaScript -->
+<!--     <script href="{% static 'bootstrap.min.js' %}"></script> -->
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base5.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+
+
+    <main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced">Graphs</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/centrality">Centrality</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/evolution">Evolution</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/categories">Categories</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="/advanced/definitions">Definitions</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/advanced/predictions">Predictions</a>
+            </li>
+        </ul>
+
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="Pagerank">
+            <h3><u>Pagerank</u>:</h3><br><br><br>
+            <h6>Pagerank works by counting the number and quality of links to a node to determine a rough estimate of how important the node is. The underlying assumption is that more important nodes are likely to receive more links from other nodes. (<a href="https://en.wikipedia.org/wiki/PageRank">Wikipedia page</a>)</h6>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="HITS">
+            <h3><u>Hub and Authority</u>:</h3><br><br><br>
+            <h6>Authority and hub values are defined in terms of one another in a mutual recursion via the HITS algorithm. An authority value is computed as the sum of the scaled hub values that point to that page. A hub value is the sum of the scaled authority values of the pages it points to. (<a href="https://en.wikipedia.org/wiki/HITS_algorithm">Wikipedia page</a>)</h6>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="Degree_centrality">
+            <h3><u>Degree Centrality</u>:</h3><br><br><br>
+            <h6>The degree centrality for a node is the fraction of nodes it is connected to. (<a href="https://en.wikipedia.org/wiki/Centrality#Degree_centrality">Wikipedia page</a>)</h6>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="Closeness_centrality">
+            <h3><u>Closeness Centrality</u>:</h3><br><br><br>
+            <h6>The closeness centrality (or closeness) of a node is a measure of centrality in a network, calculated as the sum of the length of the shortest paths between the node and all other nodes in the graph. Thus the more central a node is, the closer it is to all other nodes. (<a href="https://en.wikipedia.org/wiki/Closeness_centrality">Wikipedia page</a>)</h6>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="Betweenness_centrality">
+            <h3><u>Betweenness Centrality</u>:</h3><br><br><br>
+            <h6>The betweenness centrality is a measure of centrality in a graph based on shortest paths. For every pair of nodes in a connected graph, there exists at least one shortest path between the nodes such that either the number of links that the path passes through is minimized. The betweenness centrality for each node is the number of these shortest paths that pass through the node. (<a href="https://en.wikipedia.org/wiki/Betweenness_centrality">Wikipedia page</a>)</h6>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="Currently_active">
+            <h3><u>Currently Active</u>:</h3><br><br><br>
+            <h6>A podcast is defined to be currently active if it has released an episode with 5x of the average episode frequency.</h6>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="Unique_guests">
+            <h3><u>Unique Guests</u>:</h3><br><br><br>
+            <h6>Unique guests are defined to be guests that have only appeared on that specific podcast and no others.</h6>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="Top_category">
+            <h3><u>Top Category</u>:</h3><br><br><br>
+            <h6>Only the podcasts have explicit categories. Each person's category is something that must be assigned. The way we do that is the following. If a person is a host, we figure out which of their podcast they've spent the most total time hosting (the sum of the durations of guest appearances) and assign to them the first-listed category of that podcast. If a person is not a host and only a guest, we figure out which podcast they've spend the most time on (again, the sum of the durations of guest appearances) and assign to them the first-listed category of that podcast.</h6>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="bias">
+            <h3><u>Category Bias</u>:</h3><br><br><br>
+            <h6>Using the distribution of top categories, for each podcast we can compare the fraction of all the people in the network whose top category matches that of the first-listed category, denoted here as w<sub>i</sub>, to the fraction of that podcast's guests whose top category matches that of the first-listed category, denoted here as q<sub>i</sub>. The bias, denoted here as b<sub>i</sub>, is determined by the equation below, such that if q<sub>i</sub>=w<sub>i</sub>, then b<sub>i</sub>=1, but if q<sub>i</sub>>w<sub>i</sub>, e.g. a 'Comedy' podcast has a higher proportion of 'Comedy' guests than the overall population, then we get b<sub>i</sub>>1.</h6>
+            <img align="middle" style="width: 40%; height: 100%" src='{% static "bias_eqn.png" %}' alt="bias equation">
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="density">
+            <h3><u>Density</u>:</h3><br><br><br>
+            <h6>The density is 0 for a graph without edges and 1 for a complete graph. The value for the density is given by the equation below, where n is the number of nodes and m is the number of links in the network.</h6>
+            <img align="middle" style="width: 40%; height: 100%" src='{% static "density_eqn.png" %}' alt="density equation">
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="hub_leader">
+            <h3><u>Hub Leader Score</u>:</h3><br><br><br>
+            <h6>I wanted a measure that kept track of which podcasts were the first to have the most popular guests in the network. I calculated the hub scores of all the people, picked the top 500, then determined which podcast first had them as a guest. That podcast adds to its Hub Leader Score that person's hub score. Therefore, the podcasts that first had the guests who have the highest hub scores will be the top "Hub Podcast Leaders". I multiply this number by 100 for readability.</h6>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap align-items-center pb-2 mb-3 border-bottom col-lg-6" id="bt_diff_leader">
+            <h3><u>New Leader Score</u>:</h3><br><br><br>
+            <h6>There are certain guests who become sudden sensations and are invited guests on several podcasts in a relatively short period of time. The best way to find these people is to track the change in their Betweenness Centrality. So I calculated the change in Betweenness Centrality from 2017 to 2018 of all the guests who are not hosts. I took the 500 guests with the biggest change in Betweenness centrality and determined which podcast first had them as a guest. That podcast adds to its New Leader Score each persons change in Betweenness centrality.
+            I wanted a measure that kept track of which podcasts were the first to have the most popular guests in the network. I calculated the hub scores of all the people, picked the top 500, then determined which podcast first had them as a guest. That podcast adds to its Hub Leader Score that person's hub score. Therefore, the podcasts that first had the guests who have the highest hub scores will be the top "Hub Podcast Leaders". I multiply this number by 100 for readability.</h6>
+        </div>
+
+    </main>
+
+
+
+
+
+    <!-- jQuery -->
+
+<!--     <script href="{% static 'jquery.js' %}"></script> -->
+<!--     <script src="../static/jquery.js"></script> -->
+
+    <!-- Bootstrap Core JavaScript -->
+<!--     <script href="{% static 'bootstrap.min.js' %}"></script> -->
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base1.html' %}
+{% load staticfiles %}
+
+{% block content %}
+
+<main class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4" role='main'>
+
+
+    <div class="album py-5 bg-light">
+       <div class="container">
+
+          <div class="row">
+          	{% for podcast in podcasts|slice:":200" %}
+            <div class="col-md-4">
+              <div class="card mb-4 box-shadow">
+                <a href="{{podcast.id}}/"><img class="card-img-top" src="{{podcast.imgurl}}" alt="Card image cap"></a>
+                <div class="card-body">
+                  <p class="card-text"><a href="{{podcast.id}}/">{{podcast.name}}</a><br>Hosted by: {% for host in podcast.host_list %}
+                  																						{% for tuple in host %}
+                  																							{% if forloop.counter == 1 %}
+                  																								<a href="/rankings/{{tuple}}">
+                  																							{% else %}
+                  																								{{tuple}}</a></p><p style="text-indent: 74px">
+                  																							{% endif %}
+                  																						{% endfor %}
+                  																					{% endfor %}</p>
+<!--                   <div class="d-flex justify-content-between align-items-center">
+                    <div class="btn-group">
+                      <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                      <button type="button" class="btn btn-sm btn-outline-secondary">Edit</button>
+                    </div>
+                    <small class="text-muted">9 mins</small>
+                  </div> -->
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+        </div>
+
+
+
+<!-- 	<h1>Podcast List</h1>
+	<table>
+		<tbody>
+			{% for podcast in podcasts|slice:":50" %}
+			<tr><a href="podcasts/{{podcast.id}}/"><img src="{{podcast.imgurl}}" height="200"></a>
+			<tr>{{podcast.name}}</tr>
+			<tr>{{podcast.hosts}}</tr><br><br>
+			{% endfor %}
+		</tbody>
+	</table> -->
+
+
+
+</main>
+
+{% endblock %}

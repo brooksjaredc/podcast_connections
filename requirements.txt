@@ -1,0 +1,10 @@
+DateTime==4.2
+decorator==4.3.0
+Django==2.0.2
+networkx==1.11
+nltk==3.3
+numpy==1.14.2
+python-dateutil==2.7.2
+pytz==2018.4
+six==1.11.0
+zope.interface==4.5.0
